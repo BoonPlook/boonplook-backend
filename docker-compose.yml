@@ -1,0 +1,17 @@
+services:
+  api:
+    build:
+      context: .
+    container_name: backend-boonplook-api
+    restart: unless-stopped
+    environment:
+      PORT: ${PORT}
+      DATABASE_URL: ${DATABASE_URL}
+      LINE_CHANNEL_ID: ${LINE_CHANNEL_ID}
+      JWT_SECRET: ${JWT_SECRET}
+    networks:
+      - user-app-net
+
+networks:
+  user-app-net:
+    external: true

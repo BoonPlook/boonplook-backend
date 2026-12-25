@@ -36,7 +36,16 @@ func run() error {
 
 	mux := http.NewServeMux()
 	controller.NewAuthHandler(auth).RegisterRoutes(mux)
+	mux.HandleFunc("GET /health", func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	})
 
-	log.Println("API server listening on :8080")
-	return http.ListenAndServe(":8080", mux)
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+
+	address := "0.0.0.0:" + port
+	log.Printf("API server listening on %s", address)
+	return http.ListenAndServe(address, mux)
 }

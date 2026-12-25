@@ -1,0 +1,1 @@
+Read AI-DEPLOY-INSTRUCTIONS.md and create the Dockerfile, .dockerignore and docker-compose.yml for my project. Group name: backend-boonplook
