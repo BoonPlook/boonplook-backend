@@ -2,6 +2,7 @@ package controller
 
 import (
 	"net/http"
+	"strconv"
 )
 
 func (h *AuthHandler) profile(w http.ResponseWriter, r *http.Request) {
@@ -17,6 +18,24 @@ func (h *AuthHandler) profile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, toUserResponse(user))
+}
+
+func (h *AuthHandler) publicProfileByID(w http.ResponseWriter, r *http.Request) {
+	userID, err := strconv.ParseUint(r.PathValue("id"), 10, strconv.IntSize)
+	if err != nil || userID == 0 {
+		writeError(w, http.StatusBadRequest, "invalid user ID")
+		return
+	}
+
+	user, err := h.auth.PublicProfileByID(r.Context(), uint(userID))
+	if err != nil {
+		writeAuthError(w, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, publicProfileResponse{
+		UserID: user.UserID,
+		Name:   user.Name,
+	})
 }
 
 func (h *AuthHandler) updateProfile(w http.ResponseWriter, r *http.Request) {

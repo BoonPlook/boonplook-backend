@@ -59,6 +59,10 @@ If the LINE account is not registered, it returns `{"registered":false}`.
 Authorization: Bearer <JWT>
 ```
 
+`GET /api/users/{id}/profile` is public and does not require a JWT. It returns
+only `user_id` and `name`; private contact and LINE account details are not
+included.
+
 `POST /api/auth/register` creates the profile. Use the same backend JWT to read,
 update, or delete only the authenticated user's profile:
 

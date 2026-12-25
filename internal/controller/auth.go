@@ -41,6 +41,11 @@ type userResponse struct {
 	LineUserID  string `json:"line_user_id"`
 }
 
+type publicProfileResponse struct {
+	UserID uint   `json:"user_id"`
+	Name   string `json:"name"`
+}
+
 func NewAuthHandler(auth *service.AuthService) *AuthHandler {
 	return &AuthHandler{auth: auth}
 }
@@ -49,6 +54,7 @@ func (h *AuthHandler) RegisterRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("POST /api/auth/login", h.login)
 	mux.HandleFunc("POST /api/auth/register", h.register)
 	mux.HandleFunc("GET /api/users/profile", h.profile)
+	mux.HandleFunc("GET /api/users/{id}/profile", h.publicProfileByID)
 	mux.HandleFunc("PUT /api/users/profile", h.updateProfile)
 	mux.HandleFunc("DELETE /api/users/profile", h.deleteProfile)
 }

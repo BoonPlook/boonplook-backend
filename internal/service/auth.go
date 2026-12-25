@@ -142,6 +142,21 @@ func (s *AuthService) Profile(ctx context.Context, token string) (*model.User, e
 	return &user, nil
 }
 
+func (s *AuthService) PublicProfileByID(ctx context.Context, userID uint) (*model.User, error) {
+	if userID == 0 {
+		return nil, ErrInvalidInput
+	}
+
+	var user model.User
+	if err := s.db.WithContext(ctx).Select("user_id", "name").First(&user, userID).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, ErrUserNotFound
+		}
+		return nil, fmt.Errorf("find public profile: %w", err)
+	}
+	return &user, nil
+}
+
 func (s *AuthService) UpdateProfile(ctx context.Context, token, name, email, phoneNumber string) (*model.User, error) {
 	userID, err := s.userIDFromJWT(token)
 	if err != nil {
