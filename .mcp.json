@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "csmsu-pg-p67-boonplook": {
+      "type": "http",
+      "url": "https://pgmcp.csmsu.net/mcp",
+      "headers": {
+        "Authorization": "Bearer mcp_p67_boonplook_jilbjlqkywaJ5VcNMnAcWv76jT1Fd8LG7gV6"
+      },
+      "tools": ["*"]
+    }
+  }
+}
